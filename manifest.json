@@ -1,0 +1,17 @@
+{
+  "name": "V weaning – ประเมินความพร้อมการหย่าเครื่องช่วยหายใจ",
+  "short_name": "V weaning",
+  "description": "ประเมินความพร้อมการหย่าเครื่องช่วยหายใจตาม WHAP-Si Bundle พร้อม Focus note (F-AIE) และรายงานแพทย์แบบ ISBAR",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0b4f9c",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
