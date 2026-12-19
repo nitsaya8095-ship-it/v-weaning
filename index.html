@@ -83,6 +83,8 @@ ol.sum small{display:block;color:var(--mute);font-size:13px}
 .toast.on{opacity:1}
 dialog{border:0;border-radius:12px;padding:22px;max-width:380px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
+.flag{margin-top:6px}.flag:empty{display:none}.flag span{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--badbg);color:var(--bad)}
+.riskb{border-radius:10px;padding:10px 14px;margin-bottom:14px;background:var(--badbg);color:var(--bad);font-weight:600;font-size:15px}.riskb:empty{display:none}
 .w2{grid-column:span 2}@media(max-width:520px){.w2{grid-column:1/-1}}
 .pbar{background:var(--soft);border-top-color:var(--blue);padding-inline:14px;border-radius:0 0 10px 10px}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
@@ -105,7 +107,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color
  <div>
   <h1>V weaning</h1>
   <p style="font-size:18px;font-weight:600;opacity:1;margin-top:2px">ประเมินความพร้อมการหย่าเครื่องช่วยหายใจ</p>
-  <p>Ready to wean 9 ข้อ สรุปผล แล้วสร้าง Focus note และรายงานแพทย์แบบ ISBAR</p>
+  <p>Ready to wean 10 ข้อ สรุปผล แล้วสร้าง Focus note และรายงานแพทย์แบบ ISBAR</p>
  </div>
  <div class="acts"><button id="bNew" type="button">เริ่มแบบประเมินใหม่</button></div>
 </div></header>
@@ -133,6 +135,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color
   <div class="wide"><label for="dx">การวินิจฉัย / สาเหตุที่ใส่เครื่องช่วยหายใจ</label><input id="dx" placeholder="เช่น Severe pneumonia with acute respiratory failure"></div>
   <div><label for="airway">ทางเดินหายใจเทียม</label><select id="airway"><option>ETT</option><option>Tracheostomy tube</option></select></div>
   <div><label for="ettd">วันที่ใส่เครื่องช่วยหายใจ</label><input id="ettd" type="date"></div>
+  <div><label for="inh">Inhalation injury</label><select id="inh"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select><div class="flag" id="inhF"></div></div>
+  <div><label for="burn">มีแผลไหม้ที่ใบหน้า ลำคอ หน้าอก ลำตัว</label><select id="burn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select><div class="flag" id="burnF"></div></div>
   <div><label for="mode">Ventilator mode</label><select id="mode"><option value="">–</option><option>VC-AC (Volume control)</option><option>PC-AC (Pressure control)</option><option>PRVC</option><option>SIMV (VC) + PS</option><option>SIMV (PC) + PS</option><option>PSV (Pressure support)</option><option>CPAP</option><option>APRV</option><option value="o">อื่น ๆ</option></select></div>
   <div id="modeoW" hidden><label for="modeo">ระบุ mode</label><input id="modeo"></div>
   <div><label for="ps">PS / PC (cmH₂O)</label><input id="ps" type="number" step="any" inputmode="decimal"></div>
@@ -155,10 +159,9 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color
  <div class="crit">
   <div class="ch"><div><span class="no">1.2</span><b>Metabolic / Electrolyte อยู่ในเกณฑ์ปกติ</b><div class="rule">K, Mg, PO₄ ตามค่าอ้างอิงของห้องปฏิบัติการ</div></div><span class="chip na" id="s2"></span></div>
   <div class="grid">
-   <div><label for="k">K (mEq/L)</label><input id="k" type="number" step="any" inputmode="decimal"></div>
-   <div><label for="mg">Mg (mg/dL)</label><input id="mg" type="number" step="any" inputmode="decimal"></div>
-   <div><label for="po4">PO₄ (mg/dL)</label><input id="po4" type="number" step="any" inputmode="decimal"></div>
-   <div><label for="elec">อยู่ในเกณฑ์ปกติ</label><select id="elec"><option value="">–</option><option value="y">ปกติ</option><option value="n">ผิดปกติ</option></select></div>
+   <div><label for="k">K</label><select id="k"><option value="">–</option><option value="y">ปกติ</option><option value="n">ผิดปกติ</option></select></div>
+   <div><label for="mg">Mg</label><select id="mg"><option value="">–</option><option value="y">ปกติ</option><option value="n">ผิดปกติ</option></select></div>
+   <div><label for="po4">PO₄</label><select id="po4"><option value="">–</option><option value="y">ปกติ</option><option value="n">ผิดปกติ</option></select></div>
   </div>
  </div>
 
@@ -232,6 +235,14 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color
    <div class="wide"><label for="obeyn">รายละเอียด</label><input id="obeyn" placeholder="เช่น กำมือ-แบมือได้ทั้ง 2 ข้าง ตามคำสั่ง"></div>
   </div>
  </div>
+
+ <div class="crit">
+  <div class="ch"><div><span class="no">1.10</span><b>Cuff leak test</b></div><span class="chip na" id="s10"></span></div>
+  <div class="grid">
+   <div><label for="cuff">ผล Cuff leak test</label><select id="cuff"><option value="">–</option><option value="y">ผ่าน</option><option value="n">ไม่ผ่าน</option></select></div>
+   <div class="wide"><label for="cuffn">รายละเอียด</label><input id="cuffn" placeholder="เช่น cuff leak volume 150 mL / ได้ยินเสียงลมรั่ว"></div>
+  </div>
+ </div>
 </section>
 
 <section>
@@ -246,6 +257,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color
 </form>
 
 <aside><div class="stick">
+ <div class="riskb" id="riskb" role="status"></div>
  <div class="verdict na" id="ver"><div class="k">ผลการประเมิน</div><div class="v" id="vv">ยังประเมินไม่ครบ</div><p id="vp"></p><div class="bar" id="bar"></div></div>
  <ol class="sum" id="sum"></ol>
 </div></aside>
@@ -300,7 +312,8 @@ const CRIT=[
  ['1.6','การแลกเปลี่ยนก๊าซเพียงพอ','ขอพิจารณาแก้ไขภาวะแลกเปลี่ยนก๊าซ (SpO₂, FiO₂, PEEP, pH)'],
  ['1.7','สมรรถภาพปอดเพียงพอ','ขอพิจารณาแก้ไขภาวะหายใจเร็ว/หายใจตื้น (RR, RSBI, MV)'],
  ['1.8','ระดับความรู้สึกตัวดี (GCS > 8)','ขอพิจารณาประเมินระดับความรู้สึกตัว'],
- ['1.9','ทำตามบอกได้','ขอพิจารณาประเมินความสามารถในการทำตามบอก/การรับรู้']];
+ ['1.9','ทำตามบอกได้','ขอพิจารณาประเมินความสามารถในการทำตามบอก/การรับรู้'],
+ ['1.10','Cuff leak test','ขอพิจารณาแผนการรักษา เนื่องจาก cuff leak test ไม่ผ่าน (เสี่ยงทางเดินหายใจส่วนบนบวมหลังถอดท่อ)']];
 const LBL={pass:'ผ่าน',fail:'ไม่ผ่าน',na:'ข้อมูลไม่ครบ',warn:'พิจารณารายกรณี'};
 const ACTS=[
  ['r','รายงานแพทย์ผลการประเมินความพร้อมในการหย่าเครื่องช่วยหายใจ (Ready to wean) เพื่อพิจารณาแผนการหย่าเครื่องช่วยหายใจ','ready'],
@@ -323,6 +336,8 @@ const touched=new Set();
 $('actl').innerHTML=ACTS.map((a,i)=>`<label class="check"><input type="checkbox" id="a${i}"> <span>${a[1]}</span></label>`).join('');
 ACTS.forEach((a,i)=>$('a'+i).addEventListener('change',()=>touched.add(i)));
 
+function elecTxt(){const E=[['k','K'],['mg','Mg'],['po4','PO₄']].filter(([i])=>val(i));if(!E.length)return'';if(E.length===3&&E.every(([i])=>val(i)==='y'))return'K Mg PO₄ ปกติ';return E.map(([i,n])=>`${n} ${val(i)==='y'?'ปกติ':'ผิดปกติ'}`).join(' ')}
+function risks(){const r=[];if(val('inh')==='y')r.push('Inhalation injury');if(val('burn')==='y')r.push('แผลไหม้ที่ใบหน้า ลำคอ หน้าอก ลำตัว');return r}
 function fio(){let f=num('fio2');if(f==null)return null;return f>1?f/100:f}
 function mapv(){let m=num('map');if(m!=null)return m;const b=val('sbp').match(/(\d+)\s*\/\s*(\d+)/);return b?(+b[1]+2*+b[2])/3:null}
 function gcs(){const e=val('ge'),v=val('gv'),m=val('gm');if(!e||!v||!m)return null;return{t:+e+(v==='T'?1:+v)+ +m,s:`E${e}V${v}M${m}`}}
@@ -333,7 +348,7 @@ function evaluate(){
  const o=[];const N=[];
  const yn=v=>v===''?null:v==='y';
  o[0]=grp([yn(val('c11'))]);
- o[1]=grp([yn(val('elec'))]);
+ o[1]=grp(['k','mg','po4'].map(i=>yn(val(i))));
  const hb=num('hb');o[2]=grp([hb==null?null:hb>=7]);
  const s=num('suc');o[3]=grp([yn(val('cough')),s==null?null:s<=8]);
  const m=mapv(),h=num('hr'),dp=num('dopa')||0,db=num('dobu')||0,ne=num('ne')||0;
@@ -349,13 +364,14 @@ function evaluate(){
  o[7]=g==null?'na':g.t>8?'pass':($('neuro').checked?'warn':'fail');
  if(o[7]==='warn')N[7]='ผู้ป่วยทางระบบประสาท ให้แพทย์พิจารณา';
  o[8]=grp([yn(val('obey'))]);
+ o[9]=grp([yn(val('cuff'))]);
  const nf=o.filter(x=>x==='fail').length,nn=o.filter(x=>x==='na').length,np=o.filter(x=>x==='pass'||x==='warn').length;
  const overall=nf?'fail':nn?'na':'pass';
  return{o,N,nf,nn,np,overall,g,rs,m,f};
 }
 
 function missing(){
- const req={c11:'ภาวะของโรค',elec:'ผล electrolyte',hb:'Hb',cough:'แรงไอ',suc:'ความถี่การดูดเสมหะ',hr:'HR',spo2:'SpO₂',fio2:'FiO₂',peep:'PEEP',ph:'pH (ABG)',rr:'RR',ge:'GCS-E',gv:'GCS-V',gm:'GCS-M',obey:'การทำตามบอก'};
+ const req={c11:'ภาวะของโรค',k:'K',mg:'Mg',po4:'PO₄',hb:'Hb',cough:'แรงไอ',suc:'ความถี่การดูดเสมหะ',hr:'HR',spo2:'SpO₂',fio2:'FiO₂',peep:'PEEP',ph:'pH (ABG)',rr:'RR',ge:'GCS-E',gv:'GCS-V',gm:'GCS-M',obey:'การทำตามบอก',cuff:'Cuff leak test'};
  const l=Object.entries(req).filter(([k])=>!val(k)).map(([,v])=>v);
  if(mapv()==null)l.splice(5,0,'MAP');
  if(!val('vt')&&!val('mv'))l.push('VT หรือ MV');
@@ -381,17 +397,17 @@ function oData(R){
  if(R.rs!=null)p.push(`RSBI ${fx(R.rs,0)} breaths/min/L`);
  const abg=[];if(val('ph'))abg.push(`pH ${val('ph')}`);if(val('pco2'))abg.push(`PaCO₂ ${val('pco2')}`);if(val('pao2'))abg.push(`PaO₂ ${val('pao2')}`);if(val('pao2')&&R.f)abg.push(`P/F ratio ${fx(num('pao2')/R.f,0)}`);
  if(abg.length)p.push(`ABG: ${abg.join(', ')}`);
- const lab=[];[['hb','Hb','g/dL'],['k','K','mEq/L'],['mg','Mg','mg/dL'],['po4','PO₄','mg/dL']].forEach(([i,n,u])=>val(i)&&lab.push(`${n} ${val(i)} ${u}`));
- if(lab.length)p.push(`Lab: ${lab.join(', ')}${val('elec')?` (electrolyte ${val('elec')==='y'?'อยู่ในเกณฑ์ปกติ':'ผิดปกติ'})`:''}`);
+ const lab=[];if(val('hb'))lab.push(`Hb ${val('hb')} g/dL`);const el=elecTxt();if(el)lab.push(el);
+ if(lab.length)p.push(`Lab: ${lab.join(', ')}`);
  const sp=[];if(val('cough'))sp.push(val('cough')==='y'?'แรงไอเพียงพอ':'แรงไอไม่เพียงพอ');if(val('suc'))sp.push(`ดูดเสมหะ ${val('suc')} ครั้ง/4 ชม.`);if(val('sput'))sp.push(`เสมหะ${val('sput')}`);
  if(sp.length)p.push(sp.join(', '));
  return p;
 }
 
 function verdictText(R){
- if(R.overall==='pass')return'ผ่านเกณฑ์ความพร้อมการหย่าเครื่องช่วยหายใจครบ 9 ข้อ (Ready to wean)';
+ if(R.overall==='pass')return`ผ่านเกณฑ์ความพร้อมการหย่าเครื่องช่วยหายใจครบ ${CRIT.length} ข้อ (Ready to wean)`;
  if(R.overall==='fail')return`ยังไม่พร้อมหย่าเครื่องช่วยหายใจ ไม่ผ่าน ${R.nf} ข้อ: ${failList(R).join(', ')}`;
- return`ประเมินได้ ${9-R.nn} จาก 9 ข้อ ยังขาดข้อมูล ${R.nn} ข้อ`;
+ return`ประเมินได้ ${CRIT.length-R.nn} จาก ${CRIT.length} ข้อ ยังขาดข้อมูล ${R.nn} ข้อ`;
 }
 const failList=R=>R.o.map((s,i)=>s==='fail'?`ข้อ ${CRIT[i][0]} ${CRIT[i][1]}`:null).filter(Boolean);
 
@@ -402,12 +418,13 @@ function focusNote(R){
  L.push(`F: ${R.overall==='pass'?'พร้อมหย่าเครื่องช่วยหายใจ (Ready to wean)':R.overall==='fail'?`เสี่ยงต่อการหย่าเครื่องช่วยหายใจไม่สำเร็จ (ไม่ผ่านเกณฑ์ข้อ ${fl.join(', ')})`:'ประเมินความพร้อมการหย่าเครื่องช่วยหายใจ'}`);
  const a=[];
  const vent=[val('mode').replace(/\s*\(.*\)/,''),val('ps')&&`PS ${val('ps')}`,R.f!=null&&`FiO₂ ${fx(R.f,2)}`,val('peep')&&`PEEP ${val('peep')}`].filter(Boolean).join(' ');
+ a.push(risks().length?`${risks().join(', ')} (ต้องดูแลใกล้ชิด)`:'');
  a.push([val('dx'),`on ${val('airway')}${vent?` ${vent}`:''}`,vd&&`vent day ${vd}`].filter(Boolean).join(', '));
  a.push([R.g&&`GCS ${R.g.s}`,val('obey')&&(val('obey')==='y'?'ทำตามบอกได้':'ทำตามบอกไม่ได้'),val('rass')&&`RASS ${val('rass')}`].filter(Boolean).join(', '));
  const dr=[['dopa','Dopamine','mcg/kg/min'],['dobu','Dobutamine','mcg/kg/min'],['ne','NE','mcg/min']].filter(([i])=>num(i)>0).map(([i,n,u])=>`${n} ${val(i)} ${u}`);
  a.push([val('sbp')&&`BP ${val('sbp')}`,R.m!=null&&`MAP ${fx(R.m,0)}`,val('hr')&&`HR ${val('hr')}`,val('rr')&&`RR ${val('rr')}`,val('spo2')&&`SpO₂ ${val('spo2')}%`,val('bt')&&`BT ${val('bt')}`,...dr].filter(Boolean).join(' '));
  a.push([R.rs!=null&&`RSBI ${fx(R.rs,0)}`,val('mv')&&`MV ${val('mv')}`,val('ph')&&`pH ${val('ph')}`,val('pco2')&&`PaCO₂ ${val('pco2')}`,val('pao2')&&`PaO₂ ${val('pao2')}`].filter(Boolean).join(' '));
- a.push([val('hb')&&`Hb ${val('hb')}`,val('k')&&`K ${val('k')}`,val('mg')&&`Mg ${val('mg')}`,val('po4')&&`PO₄ ${val('po4')}`].filter(Boolean).join(' '));
+ a.push([val('hb')&&`Hb ${val('hb')}`,elecTxt()].filter(Boolean).join(' '));
  a.push([val('cough')&&(val('cough')==='y'?'ไอแรงดี':'ไอไม่มีแรง'),val('suc')&&`suction ${val('suc')} ครั้ง/4 hr`,val('sput')].filter(Boolean).join(', '));
  const res=R.overall==='pass'?`ผ่านเกณฑ์ Ready to wean ${CRIT.length}/${CRIT.length} ข้อ`:R.overall==='fail'?`ไม่ผ่านเกณฑ์ข้อ ${R.o.map((s,i)=>s==='fail'?CRIT[i][0]+detail(i,R):null).filter(Boolean).join(', ')}`:`ประเมินได้ ${CRIT.length-R.nn}/${CRIT.length} ข้อ ขาดข้อมูล: ${missing().join(', ')}`;
  L.push(`A: ${a.filter(Boolean).join('; ')}; ${res}`);
@@ -437,6 +454,7 @@ function isbar(R){
  L.push(`B – Background: ${val('dx')||'(ระบุการวินิจฉัย)'}${val('ettd')?` ใส่ ${val('airway')} และใช้เครื่องช่วยหายใจตั้งแต่ ${th(new Date(val('ettd')+'T00:00'))}`:` on ${val('airway')}`}${vent?` ปัจจุบันตั้งเครื่อง ${vent}`:''}${val('c11n')?` ${val('c11n')}`:''}`);
  L.push('');
  L.push('A – Assessment:');
+ if(risks().length)L.push(`- ${risks().join(', ')}: ต้องดูแลใกล้ชิด`);
  R.o.forEach((s,i)=>L.push(`- ข้อ ${CRIT[i][0]} ${CRIT[i][1]}: ${LBL[s]}${detail(i,R)}`));
  L.push('');
  L.push('R – Recommendation:');
@@ -453,7 +471,7 @@ function detail(i,R){
  const j=a=>{const t=a.filter(Boolean).join(', ');return t?` (${t})`:''};
  switch(i){
   case 0:return j([val('c11n')]);
-  case 1:return j([val('k')&&`K ${val('k')}`,val('mg')&&`Mg ${val('mg')}`,val('po4')&&`PO₄ ${val('po4')}`]);
+  case 1:return j([elecTxt()]);
   case 2:return j([val('hb')&&`Hb ${val('hb')} g/dL`]);
   case 3:return j([val('cough')&&(val('cough')==='y'?'ไอแรงดี':'ไอไม่มีแรง'),val('suc')&&`ดูดเสมหะ ${val('suc')} ครั้ง/4 ชม.`]);
   case 4:return j([R.m!=null&&`MAP ${fx(R.m,0)}`,val('hr')&&`HR ${val('hr')}`,num('dopa')>0&&`Dopamine ${val('dopa')}`,num('dobu')>0&&`Dobutamine ${val('dobu')}`,num('ne')>0&&`NE ${val('ne')} mcg/min`,R.N[4]]);
@@ -461,6 +479,7 @@ function detail(i,R){
   case 6:return j([val('rr')&&`RR ${val('rr')}`,R.rs!=null&&`RSBI ${fx(R.rs,0)}`,val('mv')&&`MV ${val('mv')} L/min`]);
   case 7:return j([R.g&&`GCS ${R.g.s}`,val('rass')&&`RASS ${val('rass')}`]);
   case 8:return j([val('obey')==='y'&&'ทำตามบอกได้',val('obey')==='n'&&'ทำตามบอกไม่ได้',val('obeyn')]);
+  case 9:return j([val('cuffn')]);
  }
 }
 
@@ -470,9 +489,11 @@ function render(){
  R.o.forEach((s,i)=>{const c=$('s'+(i+1));c.className='chip '+s;c.textContent=LBL[s]});
  const v=$('ver');v.className='verdict '+R.overall;
  $('vv').textContent=R.overall==='pass'?'พร้อมหย่าเครื่อง':R.overall==='fail'?'ยังไม่พร้อม':'ยังประเมินไม่ครบ';
- $('vp').textContent=R.overall==='pass'?'ผ่านครบ 9 ข้อ รายงานแพทย์เพื่อพิจารณาแผนการหย่าเครื่อง':R.overall==='fail'?`ไม่ผ่าน ${R.nf} ข้อ${R.nn?` · ขาดข้อมูล ${R.nn} ข้อ`:''}`:`ผ่าน ${R.np} ข้อ · ขาดข้อมูล ${R.nn} ข้อ`;
+ $('vp').textContent=R.overall==='pass'?`ผ่านครบ ${CRIT.length} ข้อ รายงานแพทย์เพื่อพิจารณาแผนการหย่าเครื่อง`:R.overall==='fail'?`ไม่ผ่าน ${R.nf} ข้อ${R.nn?` · ขาดข้อมูล ${R.nn} ข้อ`:''}`:`ผ่าน ${R.np} ข้อ · ขาดข้อมูล ${R.nn} ข้อ`;
  $('bar').innerHTML=R.o.map(s=>`<i class="${s}"></i>`).join('');
  $('sum').innerHTML=R.o.map((s,i)=>`<li><span>${CRIT[i][0]} ${CRIT[i][1]}<small>${esc(detail(i,R).replace(/^ \(|\)$/g,''))}</small></span><span class="chip ${s}">${LBL[s]}</span></li>`).join('');
+ const rk=risks();$('inhF').innerHTML=val('inh')==='y'?'<span>ต้องดูแลใกล้ชิด</span>':'';$('burnF').innerHTML=val('burn')==='y'?'<span>ต้องดูแลใกล้ชิด</span>':'';
+ $('riskb').textContent=rk.length?`ต้องดูแลใกล้ชิด: ${rk.join(', ')}`:'';
  const vd=ventDay();$('vday').textContent=vd?`ใช้เครื่องช่วยหายใจวันที่ ${vd}`:'';
  $('mapc').innerHTML=!val('map')&&R.m!=null?`MAP คำนวณจาก BP = <b>${fx(R.m,0)}</b> mmHg`:'';
  $('rsbi').innerHTML=R.rs!=null?`RSBI = RR ÷ VT(L) = <b>${fx(R.rs,0)}</b> ${R.rs<105?'(< 105)':'(≥ 105)'}`:'กรอก RR และ VT เพื่อคำนวณ RSBI อัตโนมัติ';
@@ -504,7 +525,7 @@ $('bNew').onclick=async()=>{if(await ask(cur?'ล้างผลการปร�
 function reset(){$('f').reset();$('axtra').value='';$('resp').value='';touched.clear();dirty=false;$('at').value=nowLocal();viewing=null;if(cur)fillPatient(P[cur]);fillSel();render();renderHist();scrollTo(0,0)}
 
 /* ---------- storage: per-user private db, else this browser ---------- */
-const DAY=864e5,KEEP=7,MAXP=10,PF=['alias','bed','age','sex','dx','airway','ettd','mode','modeo'];
+const DAY=864e5,KEEP=7,MAXP=10,PF=['alias','bed','age','sex','dx','airway','ettd','mode','modeo','inh','burn'];
 let P={},REC={},cur='',viewing=null,store=null,busy=false;
 const uidv=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const LS={k:'wean.v1',read(){try{return JSON.parse(localStorage.getItem(this.k))||{p:{},r:{}}}catch(e){return{p:{},r:{}}}},
