@@ -292,7 +292,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color
 </div>
 </main>
 
-<footer><div class="wrap">ใช้ประกอบการตัดสินใจทางคลินิกร่วมกับแพทย์ · ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น ไม่ถูกส่งออกไปที่ใด</div></footer>
+<footer><div class="wrap">ใช้ประกอบการตัดสินใจทางคลินิกร่วมกับแพทย์ · ข้อมูลผู้ป่วยอยู่ในเครื่องนี้เท่านั้น ไม่ถูกส่งออก · แอปส่งเฉพาะสถิติจำนวนการเปิดใช้และการติดตั้งแบบไม่ระบุตัวตน</div></footer>
 
 <dialog id="dlg"><p style="margin-top:0" id="dmsg"></p><div class="row"><button type="button" class="pri" id="dYes">ล้างข้อมูล</button><button type="button" id="dNo">ยกเลิก</button></div></dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -551,7 +551,7 @@ async function boot(){
  await purge();fillSel();renderHist();
 }
 function setStat(){const st=store;
- $('sstat').textContent='ข้อมูลเก็บในเครื่องนี้เท่านั้น ไม่ถูกส่งออกไปที่ใด (ถ้าลบแอปหรือล้างข้อมูลเบราว์เซอร์ บันทึกจะหายไป)';
+ $('sstat').textContent='ข้อมูลผู้ป่วยเก็บในเครื่องนี้เท่านั้น ไม่ถูกส่งออก (ถ้าลบแอปหรือล้างข้อมูลเบราว์เซอร์ บันทึกจะหายไป)';
 }
 async function purge(){
  const now=Date.now();
@@ -638,6 +638,13 @@ let dp=null;const bi=document.getElementById('bInst');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;bi.hidden=false});
 addEventListener('appinstalled',()=>{bi.hidden=true;dp=null});
 bi.onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;bi.hidden=true};
+/* anonymous usage counter (no patient data) */
+const GC='nitsaya';
+function gc(path,ev){try{if(!GC||GC.startsWith('__'))return;const u=`https://${GC}.goatcounter.com/count?p=${encodeURIComponent(path)}${ev?'&e=true':''}&t=${encodeURIComponent(ev?path:'V weaning')}&rnd=${Math.random().toString(36).slice(2)}`;if(navigator.sendBeacon)navigator.sendBeacon(u);else new Image().src=u}catch(e){}}
+const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+gc(sa?'/open-app':'/open-web');
+try{if(sa&&!localStorage.getItem('vw.inst')){localStorage.setItem('vw.inst','1');gc('installed (first launch)',true)}}catch(e){}
+addEventListener('appinstalled',()=>gc('install-prompt-accepted',true));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script>

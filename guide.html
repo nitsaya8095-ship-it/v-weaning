@@ -72,7 +72,7 @@ footer{background:var(--ink);color:#fff;padding:3.5mm 11mm;font-size:12.5px;disp
   <div><i>2</i><b>Focus note</b><span>บันทึกทางการพยาบาลแบบกระชับ กดคัดลอกได้</span></div>
   <div><i>3</i><b>ISBAR</b><span>พร้อมรายงาน และข้อเสนอตามข้อที่ไม่ผ่าน</span></div>
   <div><i>4</i><b>ดูย้อนหลัง</b><span>ชื่อสมมติ 10 คน เก็บ 7 วัน</span></div>
-  <div><i>5</i><b>ปลอดภัย ออฟไลน์ได้</b><span>ข้อมูลอยู่ในเครื่องผู้ใช้ ไม่ถูกส่งออก</span></div>
+  <div><i>5</i><b>ปลอดภัย ออฟไลน์ได้</b><span>ข้อมูลผู้ป่วยอยู่ในเครื่องผู้ใช้ ไม่ถูกส่งออก</span></div>
  </section>
 
  <section class="os">
@@ -150,6 +150,7 @@ const ios=[
  [phone(iAdd),'กด <strong>"เพิ่ม"</strong> มุมขวาบน ไอคอน V weaning จะขึ้นบนหน้าจอ']];
 const draw=(id,arr)=>document.getElementById(id).innerHTML=arr.map(([s,t],i)=>`<div class="step">${s}<p><b>${i+1}</b><span>${t}</span></p></div>`).join('');
 draw('and',and);draw('ios',ios);
+try{const GC='nitsaya';if(!GC.startsWith('__')&&location.protocol==='https:')new Image().src=`https://${GC}.goatcounter.com/count?p=%2Fguide&t=guide&rnd=${Math.random()}`}catch(e){}
 }
 </script>
 </body>
