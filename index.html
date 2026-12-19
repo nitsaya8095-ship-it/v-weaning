@@ -109,7 +109,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color
   <p style="font-size:18px;font-weight:600;opacity:1;margin-top:2px">ประเมินความพร้อมการหย่าเครื่องช่วยหายใจ</p>
   <p>Ready to wean 10 ข้อ สรุปผล แล้วสร้าง Focus note และรายงานแพทย์แบบ ISBAR</p>
  </div>
- <div class="acts"><button id="bNew" type="button">เริ่มแบบประเมินใหม่</button></div>
+ <div class="acts"><button id="bInst" type="button" hidden>ติดตั้งแอป</button><button id="bNew" type="button">เริ่มแบบประเมินใหม่</button></div>
 </div></header>
 
 <main class="wrap">
@@ -634,6 +634,10 @@ render();
 }
 </script>
 <script>
+let dp=null;const bi=document.getElementById('bInst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;bi.hidden=false});
+addEventListener('appinstalled',()=>{bi.hidden=true;dp=null});
+bi.onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;bi.hidden=true};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script>
