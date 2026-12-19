@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V weaning – แนะนำแอปและวิธีติดตั้ง</title>
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--blue:#0b4f9c;--ink:#111a24;--mute:#566472;--soft:#eef3f8;--red:#d62828;--line:#d9e0e7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#dfe5ec;color:var(--ink);font:15px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif}
+.page{width:210mm;height:297mm;overflow:hidden;margin:0 auto;background:#fff;display:flex;flex-direction:column}
+header{background:var(--blue);color:#fff;padding:6mm 11mm 6mm;display:grid;grid-template-columns:auto 1fr auto;gap:6mm;align-items:center}
+header img.ic{width:21mm;height:21mm;border-radius:5mm;box-shadow:0 0 0 1.2mm rgba(255,255,255,.25)}
+h1{font-size:40px;line-height:1.05;margin:0}
+header p{margin:4px 0 0;font-size:17px;font-weight:600}
+header small{display:block;opacity:.85;font-size:13.5px;margin-top:2px}
+.qr{background:#fff;border-radius:4mm;padding:2.2mm;text-align:center;color:var(--ink)}
+.qr img{width:27mm;height:27mm;display:block}
+.qr b{font-size:12px;display:block;margin-top:1mm}
+main{padding:5mm 11mm 0;flex:1;display:flex;flex-direction:column;gap:4mm}
+.feat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3mm}
+.feat div{background:var(--soft);border-radius:3mm;padding:2.4mm 2.6mm}
+.feat b{display:block;color:var(--blue);font-size:15px;line-height:1.25;margin-bottom:1mm}
+.feat span{font-size:12px;line-height:1.4;color:#2a3744;display:block}
+.feat i{display:none}
+h2{font-size:21px;margin:0;display:flex;align-items:center;gap:3mm}
+h2 .tag{font-size:13px;font-weight:600;background:var(--ink);color:#fff;border-radius:99px;padding:1px 10px}
+.os{border-top:2px solid var(--ink);padding-top:2.5mm}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3.5mm;margin-top:2mm}
+.step{text-align:center}
+.step svg{width:27mm;height:auto;display:block;margin:0 auto;overflow:visible}
+.step p{margin:1.5mm 0 0;font-size:13px;line-height:1.35;text-align:left;display:flex;gap:2mm}
+.step p b{flex:none;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--red);color:#fff;font-size:13px;line-height:6.5mm;text-align:center}
+.step p span strong{color:var(--red)}
+.tips{display:grid;grid-template-columns:1.25fr 1fr;gap:4mm;margin-bottom:5mm;margin-top:auto}
+.tips div{border:1.5px solid var(--line);border-radius:3mm;padding:3mm 4mm;font-size:13px}
+.tips b{display:block;font-size:14.5px;margin-bottom:1mm}
+.tips ul{margin:0;padding-left:5mm}
+footer{background:var(--ink);color:#fff;padding:3.5mm 11mm;font-size:12.5px;display:flex;justify-content:space-between;gap:4mm;flex-wrap:wrap}
+@media screen and (max-width:800px){
+ .page{height:auto}
+ .step svg{width:100%;max-width:150px}
+ body{background:#fff}.page{width:auto;min-height:0}
+ header{grid-template-columns:auto 1fr;padding:20px 16px}header .qr{grid-column:1/-1;justify-self:start;display:flex;gap:12px;align-items:center}
+ header img.ic{width:72px;height:72px}h1{font-size:32px}
+ main{padding:18px 16px 0}
+ .feat{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tips{grid-template-columns:minmax(0,1fr)}
+}
+@media print{body{background:#fff}.page{margin:0}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+ <img class="ic" src="icons/icon-192.png" alt="ไอคอนแอป V weaning">
+ <div>
+  <h1>V weaning</h1>
+  <p>แอปประเมินความพร้อมการหย่าเครื่องช่วยหายใจ สำหรับพยาบาล</p>
+  <small>ประเมิน → สรุปผล → Focus note (F-AIE) → รายงานแพทย์ ISBAR ในแอปเดียว ฟรี ไม่ต้องสมัคร</small>
+ </div>
+ <div class="qr"><img src="qr.png" alt="QR code เปิดแอป V weaning"><b>สแกนเพื่อเปิดแอป</b></div>
+</header>
+
+<main>
+ <section class="feat">
+  <div><i>1</i><b>ประเมิน 10 ข้อ</b><span>ขึ้นผลผ่าน/ไม่ผ่านทันที คำนวณ RSBI, MAP, GCS ให้</span></div>
+  <div><i>2</i><b>Focus note</b><span>บันทึกทางการพยาบาลแบบกระชับ กดคัดลอกได้</span></div>
+  <div><i>3</i><b>ISBAR</b><span>พร้อมรายงาน และข้อเสนอตามข้อที่ไม่ผ่าน</span></div>
+  <div><i>4</i><b>ดูย้อนหลัง</b><span>ชื่อสมมติ 10 คน เก็บ 7 วัน</span></div>
+  <div><i>5</i><b>ปลอดภัย ออฟไลน์ได้</b><span>ข้อมูลอยู่ในเครื่องผู้ใช้ ไม่ถูกส่งออก</span></div>
+ </section>
+
+ <section class="os">
+  <h2>ติดตั้งบน Android <span class="tag">ใช้ Chrome</span></h2>
+  <div class="steps" id="and"></div>
+ </section>
+
+ <section class="os">
+  <h2>ติดตั้งบน iPhone / iPad <span class="tag">ใช้ Safari</span></h2>
+  <div class="steps" id="ios"></div>
+ </section>
+
+ <section class="tips">
+  <div><b>เปิดจาก LINE, Facebook หรือแอปกล้องแล้วไม่พบเมนูติดตั้ง?</b>
+   <ul><li>แตะ ⋮ หรือ ··· แล้วเลือก <b style="display:inline">"เปิดในเบราว์เซอร์ / เปิดใน Chrome / Safari"</b> ก่อน แล้วทำตามขั้นตอนด้านบน</li>
+   <li>Samsung Internet: แตะ ≡ → "เพิ่มหน้าไปที่" → "หน้าจอหลัก"</li></ul></div>
+  <div><b>ข้อควรรู้</b>
+   <ul><li>ใช้ชื่อสมมติเท่านั้น ห้ามใส่ชื่อจริงหรือ HN</li>
+   <li>ลบแอปหรือล้างข้อมูลเบราว์เซอร์ บันทึกจะหายไป</li>
+   <li>ใช้ประกอบการตัดสินใจทางคลินิกร่วมกับแพทย์</li></ul></div>
+ </section>
+</main>
+<footer><span>ลิงก์แอป: nitsaya8095-ship-it.github.io/v-weaning</span><span>เมื่อติดตั้งแล้ว เปิดจากไอคอน V weaning บนหน้าจอได้ทันที</span></footer>
+</div>
+
+<script>
+{
+const URLT='nitsaya8095-ship-it.github.io';
+const RED='#d62828',BLUE='#0b4f9c';
+const ring=(x,y,r=17)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${RED}" stroke-width="4"/><path d="M${x-r*.5} ${y+r*.9} l-14 30 l-6-12 l-13 2 z" fill="${RED}" stroke="#fff" stroke-width="1.5"/>`;
+const appBody=(y0)=>`<rect x="14" y="${y0}" width="152" height="40" fill="${BLUE}"/><text x="24" y="${y0+26}" font-size="17" font-weight="700" fill="#fff">V weaning</text>
+ ${[0,1,2,3,4].map(i=>`<rect x="24" y="${y0+54+i*30}" width="${i%2?96:128}" height="9" rx="4" fill="#d9e0e7"/><rect x="24" y="${y0+68+i*30}" width="132" height="8" rx="4" fill="#eef3f8"/>`).join('')}`;
+const phone=(inner)=>`<svg viewBox="0 0 180 340" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans Thai,sans-serif">
+ <rect x="2" y="2" width="176" height="336" rx="26" fill="#1c2530"/><rect x="10" y="12" width="160" height="316" rx="18" fill="#fff"/>
+ <clipPath id="c${Math.random().toString(36).slice(2)}"></clipPath>${inner}</svg>`;
+// Android parts
+const aBar=`<rect x="10" y="12" width="160" height="40" rx="18" fill="#f1f3f4"/><rect x="10" y="30" width="160" height="22" fill="#f1f3f4"/>
+ <rect x="18" y="22" width="122" height="22" rx="11" fill="#fff" stroke="#d9e0e7"/><text x="28" y="37" font-size="9.5" fill="#333">${URLT.slice(0,20)}…</text>
+ <circle cx="156" cy="27" r="2.2" fill="#333"/><circle cx="156" cy="33" r="2.2" fill="#333"/><circle cx="156" cy="39" r="2.2" fill="#333"/>`;
+const aMenu=(hi)=>`<rect x="56" y="46" width="110" height="150" rx="6" fill="#fff" stroke="#c9d1da" filter="drop-shadow(0 3px 6px rgba(0,0,0,.2))"/>
+ ${['แท็บใหม่','บุ๊กมาร์ก','ประวัติ','แชร์…','เพิ่มลงในหน้าจอหลัก','ติดตั้งแอป'].map((t,i)=>`<text x="66" y="${68+i*23}" font-size="${i>=4?10.5:10.5}" font-weight="${i>=4?700:400}" fill="${i>=4?'#111':'#555'}">${t}</text>`).join('')}
+ ${hi?`<rect x="59" y="${143}" width="104" height="48" rx="5" fill="none" stroke="${RED}" stroke-width="3"/>`:''}`;
+const aDialog=`<rect x="10" y="12" width="160" height="316" rx="18" fill="rgba(0,0,0,.45)"/><rect x="20" y="120" width="140" height="110" rx="10" fill="#fff"/>
+ <image href="icons/icon-192.png" x="30" y="132" width="30" height="30"/><text x="68" y="146" font-size="12" font-weight="700">ติดตั้งแอป</text><text x="68" y="160" font-size="10" fill="#555">V weaning</text>
+ <text x="78" y="214" font-size="11" fill="#555">ยกเลิก</text><rect x="124" y="198" width="30" height="0" />
+ <rect x="122" y="200" width="32" height="20" rx="10" fill="#1a73e8"/><text x="127" y="214" font-size="10" font-weight="700" fill="#fff">ติดตั้ง</text>`;
+const home=(dock)=>`<rect x="10" y="12" width="160" height="316" rx="18" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5ff"/><stop offset="1" stop-color="#2c6fb7"/></linearGradient></defs>
+ ${[0,1,2,3].map(r=>[0,1,2,3].map(c=>(r==1&&c==1)?'':`<rect x="${26+c*36}" y="${50+r*52}" width="26" height="26" rx="7" fill="rgba(255,255,255,.55)"/>`).join('')).join('')}
+ <image href="icons/icon-192.png" x="58" y="98" width="34" height="34"/><text x="75" y="146" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">V weaning</text>
+ <circle cx="75" cy="115" r="25" fill="none" stroke="${RED}" stroke-width="4"/>`;
+const and=[
+ [phone(aBar+appBody(52)),'เปิด <strong>Chrome</strong> แล้วสแกน QR หรือพิมพ์ลิงก์แอป'],
+ [phone(aBar+appBody(52)+ring(156,33)),'แตะปุ่ม <strong>⋮</strong> มุมขวาบน'],
+ [phone(aBar+appBody(52)+aMenu(true)),'เลือก <strong>"ติดตั้งแอป"</strong> หรือ <strong>"เพิ่มลงในหน้าจอหลัก"</strong>'],
+ [phone(aBar+appBody(52)+aDialog+ring(138,210,20)),'กด <strong>"ติดตั้ง"</strong> ไอคอน V weaning จะขึ้นบนหน้าจอ']];
+// iOS parts
+const iBot=`<rect x="10" y="276" width="160" height="52" rx="18" fill="#f6f6f8"/><rect x="10" y="276" width="160" height="20" fill="#f6f6f8"/>
+ <rect x="20" y="248" width="140" height="22" rx="11" fill="#fff" stroke="#d9e0e7"/><text x="90" y="263" text-anchor="middle" font-size="9.5" fill="#333">${URLT.slice(0,19)}…</text>
+ <text x="28" y="306" font-size="16" fill="#1a73e8">‹</text><text x="56" y="306" font-size="16" fill="#c0c6cc">›</text>
+ <g transform="translate(90 292)" fill="none" stroke="#1a73e8" stroke-width="2"><rect x="-7" y="-2" width="14" height="14" rx="2"/><path d="M0 4 V-11 M-4.5 -6.5 L0 -11 L4.5 -6.5"/></g>
+ <rect x="118" y="294" width="12" height="11" rx="1.5" fill="none" stroke="#1a73e8" stroke-width="2"/><rect x="142" y="292" width="13" height="13" rx="2" fill="none" stroke="#1a73e8" stroke-width="2"/>`;
+const iSheet=(hi)=>`<rect x="10" y="12" width="160" height="316" rx="18" fill="rgba(0,0,0,.4)"/><rect x="10" y="110" width="160" height="218" rx="14" fill="#f2f2f7"/>
+ <image href="icons/icon-192.png" x="22" y="122" width="24" height="24"/><text x="54" y="138" font-size="10.5" font-weight="700">V weaning</text>
+ <rect x="18" y="160" width="144" height="150" rx="9" fill="#fff"/>
+ ${['คัดลอก','เพิ่มบุ๊กมาร์ก','เพิ่มไปยังรายการโปรด','เพิ่มไปยังหน้าจอโฮม','พิมพ์'].map((t,i)=>`<text x="28" y="${184+i*28}" font-size="10.5" font-weight="${i==3?700:400}" fill="${i==3?'#111':'#555'}">${t}</text><rect x="140" y="${174+i*28}" width="12" height="12" rx="2" fill="none" stroke="#777" stroke-width="1.4"/>`).join('')}
+ ${hi?`<rect x="21" y="${255}" width="138" height="26" rx="5" fill="none" stroke="${RED}" stroke-width="3"/>`:''}`;
+const iAdd=`<rect x="10" y="12" width="160" height="316" rx="18" fill="#f2f2f7"/><rect x="10" y="12" width="160" height="44" rx="18" fill="#f2f2f7"/>
+ <text x="18" y="42" font-size="9" fill="#1a73e8">ยกเลิก</text><text x="88" y="42" text-anchor="middle" font-size="8.5" font-weight="700">เพิ่มไปยังหน้าจอโฮม</text><text x="146" y="42" font-size="11" font-weight="700" fill="#1a73e8">เพิ่ม</text>
+ <rect x="18" y="64" width="144" height="60" rx="9" fill="#fff"/><image href="icons/icon-192.png" x="28" y="74" width="40" height="40"/><text x="78" y="92" font-size="11" font-weight="700">V weaning</text><text x="78" y="106" font-size="8.5" fill="#777">github.io/v-weaning</text>
+ ${ring(154,38,16)}`;
+const ios=[
+ [phone(appBody(12)+iBot),'เปิดลิงก์ใน <strong>Safari</strong> (สแกน QR ด้วยกล้อง แล้วแตะลิงก์)'],
+ [phone(appBody(12)+iBot+ring(90,294,16)),'แตะปุ่ม <strong>แชร์</strong> (สี่เหลี่ยมมีลูกศรขึ้น) ด้านล่าง'],
+ [phone(appBody(12)+iBot+iSheet(true)),'เลื่อนลง เลือก <strong>"เพิ่มไปยังหน้าจอโฮม"</strong>'],
+ [phone(iAdd),'กด <strong>"เพิ่ม"</strong> มุมขวาบน ไอคอน V weaning จะขึ้นบนหน้าจอ']];
+const draw=(id,arr)=>document.getElementById(id).innerHTML=arr.map(([s,t],i)=>`<div class="step">${s}<p><b>${i+1}</b><span>${t}</span></p></div>`).join('');
+draw('and',and);draw('ios',ios);
+}
+</script>
+</body>
+</html>
