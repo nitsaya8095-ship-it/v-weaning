@@ -64,7 +64,7 @@ aside .stick{position:sticky;top:16px}
 .verdict p{margin:0;font-size:15px}
 .bar{display:flex;gap:4px;margin:12px 0 2px}
 .bar i{flex:1;height:8px;border-radius:4px;background:var(--line)}
-.bar i.pass{background:var(--ok)}.bar i.fail{background:var(--bad)}.bar i.warn{background:var(--wait)}
+.bar i.pass,.bar i.skip{background:var(--ok)}.skip{background:var(--soft);color:var(--ok)}.dot.skip{background:var(--ok);opacity:.5}.bar i.fail{background:var(--bad)}.bar i.warn{background:var(--wait)}
 ol.sum{list-style:none;margin:0;padding:0}
 ol.sum li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 ol.sum li span:first-child{flex:1}
@@ -239,7 +239,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color
  <div class="crit">
   <div class="ch"><div><span class="no">1.10</span><b>Cuff leak test</b></div><span class="chip na" id="s10"></span></div>
   <div class="grid">
-   <div><label for="cuff">ผล Cuff leak test</label><select id="cuff"><option value="">–</option><option value="y">ผ่าน</option><option value="n">ไม่ผ่าน</option></select></div>
+   <div><label for="cuff">ผล Cuff leak test</label><select id="cuff"><option value="">–</option><option value="y">ผ่าน</option><option value="n">ไม่ผ่าน</option><option value="t">ไม่ต้องทำ (Tracheostomy)</option></select></div>
    <div class="wide"><label for="cuffn">รายละเอียด</label><input id="cuffn" placeholder="เช่น cuff leak volume 150 mL / ได้ยินเสียงลมรั่ว"></div>
   </div>
  </div>
@@ -314,7 +314,7 @@ const CRIT=[
  ['1.8','ระดับความรู้สึกตัวดี (GCS > 8)','ขอพิจารณาประเมินระดับความรู้สึกตัว'],
  ['1.9','ทำตามบอกได้','ขอพิจารณาประเมินความสามารถในการทำตามบอก/การรับรู้'],
  ['1.10','Cuff leak test','ขอพิจารณาแผนการรักษา เนื่องจาก cuff leak test ไม่ผ่าน (เสี่ยงทางเดินหายใจส่วนบนบวมหลังถอดท่อ)']];
-const LBL={pass:'ผ่าน',fail:'ไม่ผ่าน',na:'ข้อมูลไม่ครบ',warn:'พิจารณารายกรณี'};
+const LBL={skip:'ไม่ต้องทำ',pass:'ผ่าน',fail:'ไม่ผ่าน',na:'ข้อมูลไม่ครบ',warn:'พิจารณารายกรณี'};
 const ACTS=[
  ['r','รายงานแพทย์ผลการประเมินความพร้อมในการหย่าเครื่องช่วยหายใจ (Ready to wean) เพื่อพิจารณาแผนการหย่าเครื่องช่วยหายใจ','ready'],
  ['r','กระตุ้น Early mobilization: จัดให้นั่งตัวตรงโดยใช้หมอนหนุนตั้งแต่เอวถึงช่วงไหล่ วางมือบนหมอนข้างลำตัว นาน 15–30 นาที อย่างน้อยวันละ 1 ครั้ง (กรณีรู้สึกตัวดี ทำตามบอกได้ motor power ≥ เกรด 3)','ready'],
@@ -364,8 +364,8 @@ function evaluate(){
  o[7]=g==null?'na':g.t>8?'pass':($('neuro').checked?'warn':'fail');
  if(o[7]==='warn')N[7]='ผู้ป่วยทางระบบประสาท ให้แพทย์พิจารณา';
  o[8]=grp([yn(val('obey'))]);
- o[9]=grp([yn(val('cuff'))]);
- const nf=o.filter(x=>x==='fail').length,nn=o.filter(x=>x==='na').length,np=o.filter(x=>x==='pass'||x==='warn').length;
+ o[9]=val('cuff')==='t'?'skip':grp([yn(val('cuff'))]);
+ const nf=o.filter(x=>x==='fail').length,nn=o.filter(x=>x==='na').length,np=o.filter(x=>x==='pass'||x==='warn'||x==='skip').length;
  const overall=nf?'fail':nn?'na':'pass';
  return{o,N,nf,nn,np,overall,g,rs,m,f};
 }
@@ -479,7 +479,7 @@ function detail(i,R){
   case 6:return j([val('rr')&&`RR ${val('rr')}`,R.rs!=null&&`RSBI ${fx(R.rs,0)}`,val('mv')&&`MV ${val('mv')} L/min`]);
   case 7:return j([R.g&&`GCS ${R.g.s}`,val('rass')&&`RASS ${val('rass')}`]);
   case 8:return j([val('obey')==='y'&&'ทำตามบอกได้',val('obey')==='n'&&'ทำตามบอกไม่ได้',val('obeyn')]);
-  case 9:return j([val('cuffn')]);
+  case 9:return j([val('cuff')==='t'&&'Tracheostomy',val('cuffn')]);
  }
 }
 
