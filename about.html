@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V weaning – แอปประเมินความพร้อมหย่าเครื่องช่วยหายใจ สำหรับพยาบาล</title>
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--blue:#0b4f9c;--deep:#08305e;--ink:#111a24;--mute:#4d5b69;--soft:#eef3f8;--ok:#0f7a4a;--red:#d62828;--sky:#8ec5ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#d7dee6;color:var(--ink);font:14px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif}
+.page{width:210mm;height:297mm;overflow:hidden;margin:0 auto;background:#fff;display:flex;flex-direction:column}
+.hero{flex:none;background:linear-gradient(160deg,var(--blue),var(--deep));color:#fff;padding:9mm 10mm 0;display:grid;grid-template-columns:minmax(0,1fr) 86mm;gap:4mm;position:relative;overflow:hidden}
+.brand{display:flex;align-items:center;gap:3mm;font-weight:700;font-size:17px}
+.brand img{width:11mm;height:11mm;border-radius:2.5mm}
+h1{font-size:32px;line-height:1.12;margin:4mm 0 3mm}
+h1 em{font-style:normal;color:var(--sky)}
+.lead{font-size:15px;opacity:.92;margin:0 0 5mm;max-width:95mm}
+.cta{display:flex;align-items:center;gap:4mm;background:#fff;color:var(--ink);border-radius:4mm;padding:2.5mm;margin-bottom:7mm;width:max-content;max-width:100%}
+.cta img{width:25mm;height:25mm}
+.cta b{display:block;font-size:19px;color:var(--blue);line-height:1.2}
+.cta span{font-size:12.5px;color:var(--mute);display:block}
+.cta .free{display:inline-block;background:var(--ok);color:#fff;font-weight:700;font-size:12px;border-radius:99px;padding:0 9px;margin-top:1.5mm}
+.phones{position:relative;height:100%}
+.ph{position:absolute;width:41mm;border:2.2mm solid #0d151e;border-radius:6mm;overflow:hidden;background:#fff;box-shadow:0 4mm 8mm rgba(0,0,0,.35)}
+.ph img{display:block;width:100%}
+.ph.a{left:0;top:8mm;transform:rotate(-6deg)}
+.ph.b{left:24mm;top:2mm;z-index:2;width:44mm}
+.ph.c{left:50mm;top:10mm;transform:rotate(6deg)}
+main{padding:5mm 10mm 0;display:flex;flex-direction:column;gap:4mm;flex:1;min-height:0}
+h2{font-size:20px;margin:0 0 3mm;line-height:1.2}
+h2 small{font-size:13px;color:var(--mute);font-weight:400;margin-left:2mm}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4mm}
+.st .shot{border:1.6mm solid #0d151e;border-radius:4.5mm;overflow:hidden;height:46mm;background:#fff}
+.st .shot img{display:block;width:100%}
+.st b{display:flex;gap:2mm;align-items:center;margin-top:2mm;font-size:14.5px;line-height:1.2}
+.st b i{flex:none;font-style:normal;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--blue);color:#fff;text-align:center;line-height:6.5mm;font-size:13px}
+.st p{margin:1mm 0 0;font-size:12.5px;color:var(--mute);line-height:1.4}
+.ben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}
+.ben>div{border-radius:4mm;padding:3.2mm 4mm}
+.pt{background:#e6f4ec}.ns{background:var(--soft)}
+.ben h3{margin:0 0 2mm;font-size:17px;display:flex;align-items:center;gap:2.5mm}
+.ben h3 svg{width:8mm;height:8mm;flex:none}
+.pt h3{color:var(--ok)}.ns h3{color:var(--blue)}
+.ben ul{margin:0;padding:0;list-style:none;display:grid;gap:1.6mm}
+.ben li{display:grid;grid-template-columns:5mm minmax(0,1fr);font-size:12.5px;line-height:1.38}
+.ben li::before{content:"✓";font-weight:700}
+.pt li::before{color:var(--ok)}.ns li::before{color:var(--blue)}
+.ben li b{font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm;text-align:center}
+.strip div{border:1.5px solid #d9e0e7;border-radius:3mm;padding:2.5mm 2mm}
+.strip b{display:block;font-size:17px;color:var(--blue);line-height:1.2}
+.strip span{font-size:12px;color:var(--mute)}
+footer{margin-top:auto;background:var(--ink);color:#fff;padding:4mm 10mm;display:flex;justify-content:space-between;align-items:center;gap:4mm;font-size:12.5px}
+footer b{font-size:15px}
+.note{font-size:10.5px;color:var(--mute);margin:0}
+@media screen and (max-width:800px){
+ body{background:#fff}.page{width:auto;height:auto}
+ .hero{grid-template-columns:minmax(0,1fr);padding:22px 16px 0}
+ h1{font-size:28px}.phones{height:250px;max-width:340px}
+ .ph{width:120px}.ph.b{left:85px;width:130px}.ph.c{left:175px}
+ main{padding:20px 16px 0}
+ .flow,.strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ben{grid-template-columns:minmax(0,1fr)}
+ .st .shot{height:auto;max-height:340px}
+ footer{flex-wrap:wrap;padding:16px;margin-top:20px}
+}
+@media print{body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="page">
+<section class="hero">
+ <div>
+  <div class="brand"><img src="icons/icon-192.png" alt="">V weaning</div>
+  <h1>ประเมินความพร้อม<br>หย่าเครื่องช่วยหายใจ<br><em>แค่แตะ ใช่ / ไม่ใช่</em></h1>
+  <p class="lead">ครบ 10 เกณฑ์ Ready to wean รู้ผลทันที แล้วได้ Focus note และรายงานแพทย์แบบ ISBAR พร้อมคัดลอกไปใช้ในแอปเดียว</p>
+  <div class="cta"><img src="qr.png" alt="QR code ดาวน์โหลดแอป V weaning"><div><b>สแกนเพื่อติดตั้ง</b><span>ใช้ได้ทั้ง Android และ iPhone<br>ไม่ต้องสมัคร ไม่ต้องล็อกอิน</span><span class="free">ฟรี</span></div></div>
+ </div>
+ <div class="phones" aria-hidden="true">
+  <div class="ph a"><img src="promo/crit.jpg" alt=""></div>
+  <div class="ph b"><img src="promo/verdict.jpg" alt=""></div>
+  <div class="ph c"><img src="promo/note.jpg" alt=""></div>
+ </div>
+</section>
+
+<main>
+ <section>
+  <h2>ใช้งานง่ายใน 4 ขั้น <small>ภาพหน้าจอจริงจากแอป (ข้อมูลตัวอย่าง)</small></h2>
+  <div class="flow">
+   <div class="st"><div class="shot"><img src="promo/crit.jpg" alt="หน้าจอเกณฑ์ประเมินแบบแตะ ใช่ ไม่ใช่"></div><b><i>1</i>แตะประเมิน</b><p>10 เกณฑ์ แยกตามค่ามาตรฐาน ไม่ต้องจำ ไม่ต้องพิมพ์ตัวเลข</p></div>
+   <div class="st"><div class="shot"><img src="promo/verdict.jpg" alt="หน้าจอสรุปผลพร้อมหย่าเครื่อง"></div><b><i>2</i>รู้ผลทันที</b><p>พร้อม / ยังไม่พร้อม บอกข้อที่ไม่ผ่าน และเตือนผู้ป่วยที่ต้องดูแลใกล้ชิด</p></div>
+   <div class="st"><div class="shot"><img src="promo/note.jpg" alt="หน้าจอ Focus note แบบ F-AIE"></div><b><i>3</i>Focus note F-AIE</b><p>บันทึกทางการพยาบาลกระชับ พร้อมกิจกรรมตาม WHAP-Si กดคัดลอกได้</p></div>
+   <div class="st"><div class="shot"><img src="promo/isbar.jpg" alt="หน้าจอรายงานแพทย์แบบ ISBAR"></div><b><i>4</i>รายงาน ISBAR</b><p>เรียงข้อมูลพร้อมโทรรายงาน พร้อมข้อเสนอตามข้อที่ไม่ผ่าน</p></div>
+  </div>
+ </section>
+
+ <section class="ben">
+  <div class="pt">
+   <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg>ผู้ป่วยได้อะไร</h3>
+   <ul>
+    <li><span><b>ได้รับการประเมินทุกวันตามเกณฑ์มาตรฐานเดียวกัน</b> ไม่พลาดโอกาสหย่าเครื่องเมื่อพร้อม</span></li>
+    <li><span><b>ช่วยลดการใช้เครื่องช่วยหายใจนานเกินจำเป็น</b> และความเสี่ยงปอดอักเสบจากเครื่องช่วยหายใจ (VAP)</span></li>
+    <li><span><b>ผู้ป่วยแผลไหม้และ inhalation injury ถูกเฝ้าระวังใกล้ชิด</b> ด้วยแถบเตือนเด่นชัด</span></li>
+    <li><span><b>ได้รับการดูแลต่อเนื่องตาม bundle</b> ทั้ง early mobilization และการดูแลช่องปาก</span></li>
+   </ul>
+  </div>
+  <div class="ns">
+   <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 12h6M12 9v6"/></svg>พยาบาลได้อะไร</h3>
+   <ul>
+    <li><span><b>ประหยัดเวลา</b> แตะเลือกแทนการพิมพ์ ไม่ต้องเปิดคู่มือหาเกณฑ์</span></li>
+    <li><span><b>บันทึกเสร็จทันที</b> Focus note F-AIE สร้างให้อัตโนมัติ แก้ไขแล้วคัดลอก</span></li>
+    <li><span><b>รายงานแพทย์อย่างมั่นใจ</b> ด้วย ISBAR ที่เรียงข้อมูลครบ</span></li>
+    <li><span><b>ติดตามผู้ป่วยย้อนหลัง 7 วัน</b> ด้วยชื่อสมมติ ข้อมูลอยู่ในเครื่อง ไม่ส่งออก</span></li>
+   </ul>
+  </div>
+ </section>
+
+ <p class="note">ใช้ได้ทั้ง Android และ iPhone · ใช้งานออฟไลน์ได้หลังติดตั้ง · มีแบบประเมินฉบับกระดาษสำหรับพื้นที่ไม่มีอินเทอร์เน็ต · ใช้ประกอบการตัดสินใจทางคลินิกร่วมกับแพทย์</p>
+</main>
+
+<footer>
+ <div><b>ดาวน์โหลดฟรีวันนี้</b><br>nitsaya8095-ship-it.github.io/v-weaning</div>
+ <div style="text-align:right">วิธีติดตั้งแบบมีภาพประกอบ<br>nitsaya8095-ship-it.github.io/v-weaning/guide.html</div>
+</footer>
+</div>
+<script>try{if(location.protocol==='https:')new Image().src='https://nitsaya.goatcounter.com/count?p=%2Fabout&t=about&rnd='+Math.random()}catch(e){}</script>
+</body>
+</html>
