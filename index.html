@@ -85,6 +85,20 @@ dialog{border:0;border-radius:12px;padding:22px;max-width:380px;background:var(-
 dialog::backdrop{background:rgba(0,0,0,.45)}
 .flag{margin-top:6px}.flag:empty{display:none}.flag span{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--badbg);color:var(--bad)}
 .riskb{border-radius:10px;padding:10px 14px;margin-bottom:14px;background:var(--badbg);color:var(--bad);font-weight:600;font-size:15px}.riskb:empty{display:none}
+.ylist{display:grid;gap:6px}
+.yrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)}
+.yrow:last-child{border-bottom:0}
+.yrow label{margin:0;color:var(--ink);font-size:15px;flex:1 1 220px}
+.seg{display:flex;gap:6px;flex:none}
+.seg button{min-width:72px;min-height:44px;padding:0 14px;font-weight:600;border-radius:22px}
+.seg button[aria-pressed=true][data-v=y]{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#08121c)}
+.seg button[aria-pressed=true][data-v=n]{background:var(--bad);border-color:var(--bad);color:light-dark(#fff,#08121c)}
+.seg button[aria-pressed=true][data-v=t]{background:var(--mute);border-color:var(--mute);color:light-dark(#fff,#08121c)}
+.seg button.auto{border-style:dashed;border-width:2px}
+.seg button.auto[data-v=y]{border-color:var(--ok);color:var(--ok)}.seg button.auto[data-v=n]{border-color:var(--bad);color:var(--bad)}
+.opt{margin-top:8px}.opt label{font-size:13px}
+details summary{cursor:pointer;list-style:none;min-height:44px}details summary::-webkit-details-marker{display:none}
+details summary h2::before{content:"▸ ";color:var(--blue)}details[open] summary h2::before{content:"▾ "}
 .w2{grid-column:span 2}@media(max-width:520px){.w2{grid-column:1/-1}}
 .pbar{background:var(--soft);border-top-color:var(--blue);padding-inline:14px;border-radius:0 0 10px 10px}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
@@ -148,101 +162,112 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color
 </section>
 
 <section>
- <h2>เกณฑ์ความพร้อม (Ready to wean) <small>ประเมินอย่างน้อยวันละ 1 ครั้ง</small></h2>
-
+ <h2>เกณฑ์ความพร้อม (Ready to wean) <small>แตะเลือก ใช่ / ไม่ใช่ ทุกข้อ · ประเมินอย่างน้อยวันละ 1 ครั้ง</small></h2>
  <div class="crit">
   <div class="ch"><div><span class="no">1.1</span><b>โรคหรือภาวะที่ทำให้ต้องใช้เครื่องช่วยหายใจดีขึ้น</b></div><span class="chip na" id="s1"></span></div>
-  <div class="grid"><div><label for="c11">สาเหตุหลักดีขึ้น</label><select id="c11"><option value="">–</option><option value="y">ดีขึ้น</option><option value="n">ยังไม่ดีขึ้น</option></select></div>
-  <div class="wide"><label for="c11n">ข้อมูลประกอบ (อาการ, CXR, ผลเพาะเชื้อ ฯลฯ)</label><input id="c11n"></div></div>
+  <div class="ylist">
+   <div class="yrow"><label for="c11">ดีขึ้น</label><select id="c11" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
+  </div>
+  <div class="opt"><label for="c11n">ข้อมูลประกอบ (ไม่บังคับ)</label><input id="c11n" placeholder="เช่น CXR ดีขึ้น ไข้ลดลง"></div>
  </div>
-
  <div class="crit">
-  <div class="ch"><div><span class="no">1.2</span><b>Metabolic / Electrolyte อยู่ในเกณฑ์ปกติ</b><div class="rule">K, Mg, PO₄ ตามค่าอ้างอิงของห้องปฏิบัติการ</div></div><span class="chip na" id="s2"></span></div>
-  <div class="grid">
-   <div><label for="k">K</label><select id="k"><option value="">–</option><option value="y">ปกติ</option><option value="n">ผิดปกติ</option></select></div>
-   <div><label for="mg">Mg</label><select id="mg"><option value="">–</option><option value="y">ปกติ</option><option value="n">ผิดปกติ</option></select></div>
-   <div><label for="po4">PO₄</label><select id="po4"><option value="">–</option><option value="y">ปกติ</option><option value="n">ผิดปกติ</option></select></div>
+  <div class="ch"><div><span class="no">1.2</span><b>ภาวะ metabolic / electrolyte อยู่ในเกณฑ์ปกติ</b></div><span class="chip na" id="s2"></span></div>
+  <div class="ylist">
+   <div class="yrow"><label for="k">K</label><select id="k" class="yn"><option value="">–</option><option value="y">ปกติ</option><option value="n">ผิดปกติ</option></select></div>
+   <div class="yrow"><label for="mg">Mg</label><select id="mg" class="yn"><option value="">–</option><option value="y">ปกติ</option><option value="n">ผิดปกติ</option></select></div>
+   <div class="yrow"><label for="po4">PO₄</label><select id="po4" class="yn"><option value="">–</option><option value="y">ปกติ</option><option value="n">ผิดปกติ</option></select></div>
   </div>
  </div>
-
  <div class="crit">
-  <div class="ch"><div><span class="no">1.3</span><b>Hemoglobin ≥ 7 g/dL</b></div><span class="chip na" id="s3"></span></div>
-  <div class="grid"><div><label for="hb">Hb (g/dL)</label><input id="hb" type="number" step="any" inputmode="decimal"></div></div>
- </div>
-
- <div class="crit">
-  <div class="ch"><div><span class="no">1.4</span><b>แรงไอเพียงพอ เสมหะไม่มากเกินไป</b><div class="rule">ดูดเสมหะไม่บ่อยกว่า 2 ครั้งต่อชั่วโมง (ไม่เกิน 8 ครั้งต่อ 4 ชั่วโมง)</div></div><span class="chip na" id="s4"></span></div>
-  <div class="grid">
-   <div><label for="cough">แรงไอ</label><select id="cough"><option value="">–</option><option value="y">เพียงพอ</option><option value="n">ไม่เพียงพอ / ไม่ไอ</option></select></div>
-   <div><label for="suc">ดูดเสมหะ (ครั้ง/4 ชม.)</label><input id="suc" type="number" step="any" min="0" inputmode="decimal"></div>
-   <div class="wide"><label for="sput">ลักษณะเสมหะ</label><input id="sput" placeholder="เช่น สีขาวขุ่น ปริมาณเล็กน้อย"></div>
+  <div class="ch"><div><span class="no">1.3</span><b>ค่าฮีโมโกลบิน</b></div><span class="chip na" id="s3"></span></div>
+  <div class="ylist">
+   <div class="yrow"><label for="hbok">Hb ≥ 7 g/dL</label><select id="hbok" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
   </div>
  </div>
-
  <div class="crit">
-  <div class="ch"><div><span class="no">1.5</span><b>ระบบไหลเวียนโลหิตคงที่</b><div class="rule">MAP ≥ 65 mmHg, HR &lt; 120–140 /min, Dopamine/Dobutamine ≤ 5 mcg/kg/min, Norepinephrine ≤ 5 mcg/min</div></div><span class="chip na" id="s5"></span></div>
-  <div class="grid">
+  <div class="ch"><div><span class="no">1.4</span><b>แรงไอเพียงพอ ไม่มีเสมหะมากเกินไป</b></div><span class="chip na" id="s4"></span></div>
+  <div class="ylist">
+   <div class="yrow"><label for="cough">มีแรงไอเพียงพอ</label><select id="cough" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
+   <div class="yrow"><label for="sucok">ดูดเสมหะไม่บ่อยกว่า 2 ครั้ง/ชม. (≤ 8 ครั้ง/4 ชม.)</label><select id="sucok" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
+  </div>
+  <div class="opt"><label for="sput">ลักษณะเสมหะ (ไม่บังคับ)</label><input id="sput" placeholder="เช่น สีขาวขุ่น ปริมาณเล็กน้อย"></div>
+ </div>
+ <div class="crit">
+  <div class="ch"><div><span class="no">1.5</span><b>ระบบไหลเวียนโลหิตคงที่</b></div><span class="chip na" id="s5"></span></div>
+  <div class="ylist">
+   <div class="yrow"><label for="mapok">MAP ≥ 65 mmHg</label><select id="mapok" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
+   <div class="yrow"><label for="hrok">HR &lt; 120–140 /min</label><select id="hrok" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
+   <div class="yrow"><label for="vaso">ไม่ใช้ยากระตุ้นความดัน หรือ Dopamine/Dobutamine ≤ 5 mcg/kg/min, Norepinephrine ≤ 5 mcg/min</label><select id="vaso" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
+  </div>
+ </div>
+ <div class="crit">
+  <div class="ch"><div><span class="no">1.6</span><b>การแลกเปลี่ยนก๊าซเพียงพอ</b></div><span class="chip na" id="s6"></span></div>
+  <div class="ylist">
+   <div class="yrow"><label for="spo2ok">SpO₂ ≥ 94% (หรือ 88–92% ใน chronic respiratory failure)</label><select id="spo2ok" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
+   <div class="yrow"><label for="fio2ok">FiO₂ ≤ 0.4</label><select id="fio2ok" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
+   <div class="yrow"><label for="peepok">PEEP ≤ 8 cmH₂O</label><select id="peepok" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
+   <div class="yrow"><label for="phok">pH 7.30–7.55 (ไม่มี significant acidosis/alkalosis)</label><select id="phok" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
+  </div>
+ </div>
+ <div class="crit">
+  <div class="ch"><div><span class="no">1.7</span><b>สมรรถภาพปอดเพียงพอ</b></div><span class="chip na" id="s7"></span></div>
+  <div class="ylist">
+   <div class="yrow"><label for="rrok">RR ≤ 35 /min</label><select id="rrok" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
+   <div class="yrow"><label for="rsbiok">RSBI (f/VT) &lt; 105 หรือ Minute ventilation ≤ 10 L/min</label><select id="rsbiok" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
+  </div>
+ </div>
+ <div class="crit">
+  <div class="ch"><div><span class="no">1.8</span><b>ระดับความรู้สึกตัวดี</b></div><span class="chip na" id="s8"></span></div>
+  <div class="ylist">
+   <div class="yrow"><label for="gcsok">GCS &gt; 8</label><select id="gcsok" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
+  </div>
+  <label class="check"><input id="neuro" type="checkbox"> ผู้ป่วยทางระบบประสาท (ให้แพทย์พิจารณาเป็นรายกรณีหาก GCS ≤ 8)</label>
+ </div>
+ <div class="crit">
+  <div class="ch"><div><span class="no">1.9</span><b>ทำตามบอกได้</b></div><span class="chip na" id="s9"></span></div>
+  <div class="ylist">
+   <div class="yrow"><label for="obey">ทำตามบอกได้ (เช่น ลืมตา กำมือ-แบมือ)</label><select id="obey" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select></div>
+  </div>
+  <div class="opt"><label for="obeyn">รายละเอียด (ไม่บังคับ)</label><input id="obeyn"></div>
+ </div>
+ <div class="crit">
+  <div class="ch"><div><span class="no">1.10</span><b>Cuff leak test</b></div><span class="chip na" id="s10"></span></div>
+  <div class="ylist">
+   <div class="yrow"><label for="cuff">ผล Cuff leak test</label><select id="cuff" class="yn"><option value="">–</option><option value="y">ผ่าน</option><option value="n">ไม่ผ่าน</option><option value="t">ไม่ต้องทำ (Trach)</option></select></div>
+  </div>
+  <div class="opt"><label for="cuffn">รายละเอียด (ไม่บังคับ)</label><input id="cuffn" placeholder="เช่น cuff leak volume 150 mL"></div>
+ </div>
+</section>
+
+<section>
+ <details id="numd">
+ <summary><h2 style="display:inline">ค่าทางคลินิก <small>ไม่บังคับ · ใส่เพื่อให้ปรากฏในบันทึก และช่วยเลือก ใช่/ไม่ใช่ ให้อัตโนมัติ</small></h2></summary>
+ <div class="grid" style="margin-top:12px">
    <div><label for="sbp">BP (SBP/DBP)</label><input id="sbp" placeholder="เช่น 120/70"></div>
    <div><label for="map">MAP (mmHg)</label><input id="map" type="number" step="any" inputmode="decimal"></div>
    <div><label for="hr">HR (/min)</label><input id="hr" type="number" inputmode="numeric"></div>
+   <div><label for="rr">RR (/min)</label><input id="rr" type="number" inputmode="numeric"></div>
    <div><label for="bt">BT (°C)</label><input id="bt" type="number" step="any" inputmode="decimal"></div>
-   <div><label for="dopa">Dopamine (mcg/kg/min)</label><input id="dopa" type="number" step="any" min="0" placeholder="0" inputmode="decimal"></div>
-   <div><label for="dobu">Dobutamine (mcg/kg/min)</label><input id="dobu" type="number" step="any" min="0" placeholder="0" inputmode="decimal"></div>
-   <div><label for="ne">Norepinephrine (mcg/min)</label><input id="ne" type="number" step="any" min="0" placeholder="0" inputmode="decimal"></div>
-  </div>
-  <div class="calc" id="mapc"></div>
- </div>
-
- <div class="crit">
-  <div class="ch"><div><span class="no">1.6</span><b>การแลกเปลี่ยนก๊าซเพียงพอ</b><div class="rule">SpO₂ ≥ 94% (หรือ 88–92% ใน chronic respiratory failure), FiO₂ ≤ 0.4, PEEP ≤ 8 cmH₂O, pH 7.30–7.55</div></div><span class="chip na" id="s6"></span></div>
-  <div class="grid">
    <div><label for="spo2">SpO₂ (%)</label><input id="spo2" type="number" step="any" inputmode="decimal"></div>
    <div><label for="fio2">FiO₂ (0.21–1.0 หรือ %)</label><input id="fio2" type="number" step="any" inputmode="decimal"></div>
    <div><label for="peep">PEEP (cmH₂O)</label><input id="peep" type="number" step="any" inputmode="decimal"></div>
    <div><label for="ph">pH</label><input id="ph" type="number" step="0.01" inputmode="decimal"></div>
    <div><label for="pco2">PaCO₂ (mmHg)</label><input id="pco2" type="number" step="any" inputmode="decimal"></div>
    <div><label for="pao2">PaO₂ (mmHg)</label><input id="pao2" type="number" step="any" inputmode="decimal"></div>
-   <div class="wide"><label class="check"><input id="copd" type="checkbox"> มี underlying chronic respiratory failure (ใช้เป้า SpO₂ 88–92%)</label></div>
-  </div>
-  <div class="calc" id="pf"></div>
- </div>
-
- <div class="crit">
-  <div class="ch"><div><span class="no">1.7</span><b>สมรรถภาพปอดเพียงพอ</b><div class="rule">RR ≤ 35 /min และ RSBI (f/VT) &lt; 105 หรือ Minute ventilation ≤ 10 L/min</div></div><span class="chip na" id="s7"></span></div>
-  <div class="grid">
-   <div><label for="rr">RR (/min)</label><input id="rr" type="number" inputmode="numeric"></div>
    <div><label for="vt">Tidal volume (mL)</label><input id="vt" type="number" inputmode="numeric"></div>
    <div><label for="mv">Minute ventilation (L/min)</label><input id="mv" type="number" step="any" inputmode="decimal"></div>
-  </div>
-  <div class="calc" id="rsbi"></div>
- </div>
-
- <div class="crit">
-  <div class="ch"><div><span class="no">1.8</span><b>ระดับความรู้สึกตัวดี (GCS &gt; 8)</b><div class="rule">ผู้ป่วยทางระบบประสาทพิจารณาเป็นรายกรณี</div></div><span class="chip na" id="s8"></span></div>
-  <div class="grid">
-   <div><label for="ge">E</label><select id="ge"><option value="">–</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
-   <div><label for="gv">V</label><select id="gv"><option value="">–</option><option value="T">T (ใส่ท่อ)</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
-   <div><label for="gm">M</label><select id="gm"><option value="">–</option><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+   <div><label for="hb">Hb (g/dL)</label><input id="hb" type="number" step="any" inputmode="decimal"></div>
+   <div><label for="suc">ดูดเสมหะ (ครั้ง/4 ชม.)</label><input id="suc" type="number" step="any" inputmode="decimal"></div>
+   <div><label for="dopa">Dopamine (mcg/kg/min)</label><input id="dopa" type="number" step="any" inputmode="decimal"></div>
+   <div><label for="dobu">Dobutamine (mcg/kg/min)</label><input id="dobu" type="number" step="any" inputmode="decimal"></div>
+   <div><label for="ne">Norepinephrine (mcg/min)</label><input id="ne" type="number" step="any" inputmode="decimal"></div>
+   <div><label for="ge">GCS E</label><select id="ge"><option value="">–</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+   <div><label for="gv">GCS V</label><select id="gv"><option value="">–</option><option value="T">T (ใส่ท่อ)</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+   <div><label for="gm">GCS M</label><select id="gm"><option value="">–</option><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
    <div><label for="rass">RASS</label><select id="rass"><option value="">–</option><option>+4</option><option>+3</option><option>+2</option><option>+1</option><option>0</option><option>-1</option><option>-2</option><option>-3</option><option>-4</option><option>-5</option></select></div>
-   <div class="wide"><label class="check"><input id="neuro" type="checkbox"> ผู้ป่วยทางระบบประสาท (ให้แพทย์พิจารณาเป็นรายกรณีหาก GCS ≤ 8)</label></div>
-  </div>
-  <div class="calc" id="gcsc"></div>
  </div>
- <div class="crit">
-  <div class="ch"><div><span class="no">1.9</span><b>ทำตามบอกได้</b><div class="rule">ประเมินโดยให้ผู้ป่วยทำตามคำสั่ง เช่น ลืมตา กำมือ-แบมือ แลบลิ้น</div></div><span class="chip na" id="s9"></span></div>
-  <div class="grid">
-   <div><label for="obey">การทำตามบอก</label><select id="obey"><option value="">–</option><option value="y">ทำตามบอกได้</option><option value="n">ทำตามบอกไม่ได้</option></select></div>
-   <div class="wide"><label for="obeyn">รายละเอียด</label><input id="obeyn" placeholder="เช่น กำมือ-แบมือได้ทั้ง 2 ข้าง ตามคำสั่ง"></div>
-  </div>
- </div>
-
- <div class="crit">
-  <div class="ch"><div><span class="no">1.10</span><b>Cuff leak test</b></div><span class="chip na" id="s10"></span></div>
-  <div class="grid">
-   <div><label for="cuff">ผล Cuff leak test</label><select id="cuff"><option value="">–</option><option value="y">ผ่าน</option><option value="n">ไม่ผ่าน</option><option value="t">ไม่ต้องทำ (Tracheostomy)</option></select></div>
-   <div class="wide"><label for="cuffn">รายละเอียด</label><input id="cuffn" placeholder="เช่น cuff leak volume 150 mL / ได้ยินเสียงลมรั่ว"></div>
-  </div>
- </div>
+ <div class="calc" id="mapc"></div><div class="calc" id="rsbi"></div><div class="calc" id="pf"></div><div class="calc" id="gcsc"></div>
+ </details>
 </section>
 
 <section>
@@ -344,38 +369,49 @@ function gcs(){const e=val('ge'),v=val('gv'),m=val('gm');if(!e||!v||!m)return nu
 function rsbi(){const r=num('rr'),v=num('vt');return r&&v?r/(v/1000):null}
 function grp(subs){if(subs.some(s=>s===false))return'fail';if(subs.some(s=>s==null))return'na';return'pass'}
 
+const SUBS=[
+ [['c11','โรค/ภาวะดีขึ้น','ยังไม่ดีขึ้น']],
+ [['k','K ปกติ','K ผิดปกติ'],['mg','Mg ปกติ','Mg ผิดปกติ'],['po4','PO₄ ปกติ','PO₄ ผิดปกติ']],
+ [['hbok','Hb ≥ 7 g/dL','Hb < 7 g/dL']],
+ [['cough','แรงไอเพียงพอ','แรงไอไม่เพียงพอ'],['sucok','ดูดเสมหะ ≤ 2 ครั้ง/ชม.','ดูดเสมหะ > 2 ครั้ง/ชม.']],
+ [['mapok','MAP ≥ 65','MAP < 65'],['hrok','HR < 120–140','HR ≥ 120–140'],['vaso','ยากระตุ้นความดันอยู่ในเกณฑ์','ยากระตุ้นความดันเกินเกณฑ์']],
+ [['spo2ok','SpO₂ ตามเป้า','SpO₂ ต่ำกว่าเป้า'],['fio2ok','FiO₂ ≤ 0.4','FiO₂ > 0.4'],['peepok','PEEP ≤ 8','PEEP > 8'],['phok','pH 7.30–7.55','pH ผิดปกติ']],
+ [['rrok','RR ≤ 35','RR > 35'],['rsbiok','RSBI < 105 / MV ≤ 10','RSBI ≥ 105 และ MV > 10']],
+ [['gcsok','GCS > 8','GCS ≤ 8']],
+ [['obey','ทำตามบอกได้','ทำตามบอกไม่ได้']],
+ [['cuff','Cuff leak test ผ่าน','Cuff leak test ไม่ผ่าน']]];
+function derived(id){
+ const b=c=>c==null?'':c?'y':'n';
+ switch(id){
+  case'hbok':{const v=num('hb');return v==null?'':b(v>=7)}
+  case'sucok':{const v=num('suc');return v==null?'':b(v<=8)}
+  case'mapok':{const v=mapv();return v==null?'':b(v>=65)}
+  case'hrok':{const v=num('hr');return v==null?'':b(v<140)}
+  case'vaso':{if(!['dopa','dobu','ne'].some(i=>val(i)))return'';return b((num('dopa')||0)<=5&&(num('dobu')||0)<=5&&(num('ne')||0)<=5)}
+  case'spo2ok':{const v=num('spo2');return v==null?'':v>=94?'y':v<88?'n':''}
+  case'fio2ok':{const v=fio();return v==null?'':b(v<=0.4+1e-9)}
+  case'peepok':{const v=num('peep');return v==null?'':b(v<=8)}
+  case'phok':{const v=num('ph');return v==null?'':b(v>=7.30&&v<=7.55)}
+  case'rrok':{const v=num('rr');return v==null?'':b(v<=35)}
+  case'rsbiok':{const r=rsbi(),m=num('mv');if(r==null&&m==null)return'';return b((r!=null&&r<105)||(m!=null&&m<=10))}
+  case'gcsok':{const g=gcs();return g?b(g.t>8):''}
+ }
+ return'';
+}
+const ev=id=>val(id)||derived(id);
 function evaluate(){
- const o=[];const N=[];
+ const o=[],N=[];
  const yn=v=>v===''?null:v==='y';
- o[0]=grp([yn(val('c11'))]);
- o[1]=grp(['k','mg','po4'].map(i=>yn(val(i))));
- const hb=num('hb');o[2]=grp([hb==null?null:hb>=7]);
- const s=num('suc');o[3]=grp([yn(val('cough')),s==null?null:s<=8]);
- const m=mapv(),h=num('hr'),dp=num('dopa')||0,db=num('dobu')||0,ne=num('ne')||0;
- o[4]=grp([m==null?null:m>=65,h==null?null:h<140,dp<=5,db<=5,ne<=5]);
- if(o[4]==='pass'&&h>=120)N[4]='HR 120–139 อยู่ในช่วงขอบเกณฑ์';
- const sp=num('spo2'),f=fio(),pe=num('peep'),ph=num('ph'),cp=$('copd').checked;
- o[5]=grp([sp==null?null:(cp?sp>=88:sp>=94),f==null?null:f<=0.4+1e-9,pe==null?null:pe<=8,ph==null?null:(ph>=7.30&&ph<=7.55)]);
- if(cp)N[5]='ใช้เป้า SpO₂ 88–92%';
- const rr=num('rr'),rs=rsbi(),mv=num('mv');
- const pump=rs==null&&mv==null?null:((rs!=null&&rs<105)||(mv!=null&&mv<=10));
- o[6]=grp([rr==null?null:rr<=35,pump]);
- const g=gcs();
- o[7]=g==null?'na':g.t>8?'pass':($('neuro').checked?'warn':'fail');
- if(o[7]==='warn')N[7]='ผู้ป่วยทางระบบประสาท ให้แพทย์พิจารณา';
- o[8]=grp([yn(val('obey'))]);
- o[9]=val('cuff')==='t'?'skip':grp([yn(val('cuff'))]);
+ SUBS.forEach((subs,i)=>{o[i]=grp(subs.map(([id])=>yn(ev(id))))});
+ if(o[7]==='fail'&&$('neuro').checked){o[7]='warn';N[7]='ผู้ป่วยทางระบบประสาท ให้แพทย์พิจารณา'}
+ if(val('cuff')==='t')o[9]='skip';
  const nf=o.filter(x=>x==='fail').length,nn=o.filter(x=>x==='na').length,np=o.filter(x=>x==='pass'||x==='warn'||x==='skip').length;
  const overall=nf?'fail':nn?'na':'pass';
- return{o,N,nf,nn,np,overall,g,rs,m,f};
+ return{o,N,nf,nn,np,overall,g:gcs(),rs:rsbi(),m:mapv(),f:fio()};
 }
 
 function missing(){
- const req={c11:'ภาวะของโรค',k:'K',mg:'Mg',po4:'PO₄',hb:'Hb',cough:'แรงไอ',suc:'ความถี่การดูดเสมหะ',hr:'HR',spo2:'SpO₂',fio2:'FiO₂',peep:'PEEP',ph:'pH (ABG)',rr:'RR',ge:'GCS-E',gv:'GCS-V',gm:'GCS-M',obey:'การทำตามบอก',cuff:'Cuff leak test'};
- const l=Object.entries(req).filter(([k])=>!val(k)).map(([,v])=>v);
- if(mapv()==null)l.splice(5,0,'MAP');
- if(!val('vt')&&!val('mv'))l.push('VT หรือ MV');
- return l;
+ const l=[];SUBS.forEach((subs,i)=>subs.forEach(([id,ok])=>{if(!ev(id))l.push(`${CRIT[i][0]} ${ok}`)}));return l;
 }
 
 const th=d=>d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
@@ -420,12 +456,12 @@ function focusNote(R){
  const vent=[val('mode').replace(/\s*\(.*\)/,''),val('ps')&&`PS ${val('ps')}`,R.f!=null&&`FiO₂ ${fx(R.f,2)}`,val('peep')&&`PEEP ${val('peep')}`].filter(Boolean).join(' ');
  a.push(risks().length?`${risks().join(', ')} (ต้องดูแลใกล้ชิด)`:'');
  a.push([val('dx'),`on ${val('airway')}${vent?` ${vent}`:''}`,vd&&`vent day ${vd}`].filter(Boolean).join(', '));
- a.push([R.g&&`GCS ${R.g.s}`,val('obey')&&(val('obey')==='y'?'ทำตามบอกได้':'ทำตามบอกไม่ได้'),val('rass')&&`RASS ${val('rass')}`].filter(Boolean).join(', '));
+ a.push([R.g&&`GCS ${R.g.s}`,ev('obey')&&(ev('obey')==='y'?'ทำตามบอกได้':'ทำตามบอกไม่ได้'),val('rass')&&`RASS ${val('rass')}`].filter(Boolean).join(', '));
  const dr=[['dopa','Dopamine','mcg/kg/min'],['dobu','Dobutamine','mcg/kg/min'],['ne','NE','mcg/min']].filter(([i])=>num(i)>0).map(([i,n,u])=>`${n} ${val(i)} ${u}`);
  a.push([val('sbp')&&`BP ${val('sbp')}`,R.m!=null&&`MAP ${fx(R.m,0)}`,val('hr')&&`HR ${val('hr')}`,val('rr')&&`RR ${val('rr')}`,val('spo2')&&`SpO₂ ${val('spo2')}%`,val('bt')&&`BT ${val('bt')}`,...dr].filter(Boolean).join(' '));
  a.push([R.rs!=null&&`RSBI ${fx(R.rs,0)}`,val('mv')&&`MV ${val('mv')}`,val('ph')&&`pH ${val('ph')}`,val('pco2')&&`PaCO₂ ${val('pco2')}`,val('pao2')&&`PaO₂ ${val('pao2')}`].filter(Boolean).join(' '));
  a.push([val('hb')&&`Hb ${val('hb')}`,elecTxt()].filter(Boolean).join(' '));
- a.push([val('cough')&&(val('cough')==='y'?'ไอแรงดี':'ไอไม่มีแรง'),val('suc')&&`suction ${val('suc')} ครั้ง/4 hr`,val('sput')].filter(Boolean).join(', '));
+ a.push([ev('cough')&&(ev('cough')==='y'?'ไอแรงดี':'ไอไม่มีแรง'),val('suc')&&`suction ${val('suc')} ครั้ง/4 hr`,val('sput')].filter(Boolean).join(', '));
  const res=R.overall==='pass'?`ผ่านเกณฑ์ Ready to wean ${CRIT.length}/${CRIT.length} ข้อ`:R.overall==='fail'?`ไม่ผ่านเกณฑ์ข้อ ${R.o.map((s,i)=>s==='fail'?CRIT[i][0]+detail(i,R):null).filter(Boolean).join(', ')}`:`ประเมินได้ ${CRIT.length-R.nn}/${CRIT.length} ข้อ ขาดข้อมูล: ${missing().join(', ')}`;
  L.push(`A: ${a.filter(Boolean).join('; ')}; ${res}`);
  const I=[],both=[];
@@ -469,23 +505,31 @@ function isbar(R){
 
 function detail(i,R){
  const j=a=>{const t=a.filter(Boolean).join(', ');return t?` (${t})`:''};
+ const bad=SUBS[i].filter(([id])=>ev(id)==='n'&&!(i===9&&val('cuff')==='t')).map(x=>x[2]);
+ let nums=[];
  switch(i){
-  case 0:return j([val('c11n')]);
-  case 1:return j([elecTxt()]);
-  case 2:return j([val('hb')&&`Hb ${val('hb')} g/dL`]);
-  case 3:return j([val('cough')&&(val('cough')==='y'?'ไอแรงดี':'ไอไม่มีแรง'),val('suc')&&`ดูดเสมหะ ${val('suc')} ครั้ง/4 ชม.`]);
-  case 4:return j([R.m!=null&&`MAP ${fx(R.m,0)}`,val('hr')&&`HR ${val('hr')}`,num('dopa')>0&&`Dopamine ${val('dopa')}`,num('dobu')>0&&`Dobutamine ${val('dobu')}`,num('ne')>0&&`NE ${val('ne')} mcg/min`,R.N[4]]);
-  case 5:return j([val('spo2')&&`SpO₂ ${val('spo2')}%`,R.f!=null&&`FiO₂ ${fx(R.f,2)}`,val('peep')&&`PEEP ${val('peep')}`,val('ph')&&`pH ${val('ph')}`,R.N[5]]);
-  case 6:return j([val('rr')&&`RR ${val('rr')}`,R.rs!=null&&`RSBI ${fx(R.rs,0)}`,val('mv')&&`MV ${val('mv')} L/min`]);
-  case 7:return j([R.g&&`GCS ${R.g.s}`,val('rass')&&`RASS ${val('rass')}`]);
-  case 8:return j([val('obey')==='y'&&'ทำตามบอกได้',val('obey')==='n'&&'ทำตามบอกไม่ได้',val('obeyn')]);
-  case 9:return j([val('cuff')==='t'&&'Tracheostomy',val('cuffn')]);
+  case 0:nums=[val('c11n')];break;
+  case 2:nums=[val('hb')&&`Hb ${val('hb')} g/dL`];break;
+  case 3:nums=[val('suc')&&`ดูดเสมหะ ${val('suc')} ครั้ง/4 ชม.`];break;
+  case 4:nums=[R.m!=null&&`MAP ${fx(R.m,0)}`,val('hr')&&`HR ${val('hr')}`,num('dopa')>0&&`Dopamine ${val('dopa')}`,num('dobu')>0&&`Dobutamine ${val('dobu')}`,num('ne')>0&&`NE ${val('ne')} mcg/min`];break;
+  case 5:nums=[val('spo2')&&`SpO₂ ${val('spo2')}%`,R.f!=null&&`FiO₂ ${fx(R.f,2)}`,val('peep')&&`PEEP ${val('peep')}`,val('ph')&&`pH ${val('ph')}`];break;
+  case 6:nums=[val('rr')&&`RR ${val('rr')}`,R.rs!=null&&`RSBI ${fx(R.rs,0)}`,val('mv')&&`MV ${val('mv')} L/min`];break;
+  case 7:nums=[R.g&&`GCS ${R.g.s}`,val('rass')&&`RASS ${val('rass')}`,R.N[7]];break;
+  case 8:nums=[val('obeyn')];break;
+  case 9:nums=[val('cuff')==='t'&&'Tracheostomy',val('cuffn')];break;
  }
+ return j([...bad,...nums]);
 }
+function seg(){document.querySelectorAll('select.yn').forEach(sel=>{if(sel.nextElementSibling&&sel.nextElementSibling.classList.contains('seg'))return;const w=document.createElement('div');w.className='seg';w.setAttribute('role','group');
+ [...sel.options].filter(o=>o.value).forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent;b.dataset.v=o.value;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{sel.value=sel.value===o.value?'':o.value;sel.dispatchEvent(new Event('change',{bubbles:true}))};w.appendChild(b)});
+ sel.hidden=true;sel.after(w)})}
+function syncSeg(){document.querySelectorAll('select.yn').forEach(sel=>{const w=sel.nextElementSibling;if(!w)return;const d=sel.value?'':derived(sel.id);w.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(sel.value===b.dataset.v));b.classList.toggle('auto',!sel.value&&d===b.dataset.v);b.title=(!sel.value&&d===b.dataset.v)?'เลือกจากค่าตัวเลขที่กรอก':''})})}
+seg();
 
 let tab='F',dirty=false;
 function render(){
- const R=evaluate();
+ const R=evaluate();syncSeg();
  R.o.forEach((s,i)=>{const c=$('s'+(i+1));c.className='chip '+s;c.textContent=LBL[s]});
  const v=$('ver');v.className='verdict '+R.overall;
  $('vv').textContent=R.overall==='pass'?'พร้อมหย่าเครื่อง':R.overall==='fail'?'ยังไม่พร้อม':'ยังประเมินไม่ครบ';
@@ -641,7 +685,7 @@ bi.onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;bi.hi
 /* anonymous usage counter (no patient data) */
 const GC='nitsaya';
 function gc(path,ev){try{if(!GC||GC.startsWith('__'))return;const u=`https://${GC}.goatcounter.com/count?p=${encodeURIComponent(path)}${ev?'&e=true':''}&t=${encodeURIComponent(ev?path:'V weaning')}&rnd=${Math.random().toString(36).slice(2)}`;if(navigator.sendBeacon)navigator.sendBeacon(u);else new Image().src=u}catch(e){}}
-const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 gc(sa?'/open-app':'/open-web');
 try{if(sa&&!localStorage.getItem('vw.inst')){localStorage.setItem('vw.inst','1');gc('installed (first launch)',true)}}catch(e){}
 addEventListener('appinstalled',()=>gc('install-prompt-accepted',true));
