@@ -86,11 +86,11 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .flag{margin-top:6px}.flag:empty{display:none}.flag span{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--badbg);color:var(--bad)}
 .riskb{border-radius:10px;padding:10px 14px;margin-bottom:14px;background:var(--badbg);color:var(--bad);font-weight:600;font-size:15px}.riskb:empty{display:none}
 .ylist{display:grid;gap:6px}
-.yrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)}
+.yrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .yrow:last-child{border-bottom:0}
-.yrow label{margin:0;color:var(--ink);font-size:15px;flex:1 1 220px}
+.yrow label{margin:0;color:var(--ink);font-size:15px}
 .seg{display:flex;gap:6px;flex:none}
-.seg button{min-width:72px;min-height:44px;padding:0 14px;font-weight:600;border-radius:22px}
+.seg button{min-width:64px;min-height:44px;padding:0 14px;font-weight:600;border-radius:22px}
 .seg button[aria-pressed=true][data-v=y]{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#08121c)}
 .seg button[aria-pressed=true][data-v=n]{background:var(--bad);border-color:var(--bad);color:light-dark(#fff,#08121c)}
 .seg button[aria-pressed=true][data-v=t]{background:var(--mute);border-color:var(--mute);color:light-dark(#fff,#08121c)}
@@ -149,8 +149,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color
   <div class="wide"><label for="dx">การวินิจฉัย / สาเหตุที่ใส่เครื่องช่วยหายใจ</label><input id="dx" placeholder="เช่น Severe pneumonia with acute respiratory failure"></div>
   <div><label for="airway">ทางเดินหายใจเทียม</label><select id="airway"><option>ETT</option><option>Tracheostomy tube</option></select></div>
   <div><label for="ettd">วันที่ใส่เครื่องช่วยหายใจ</label><input id="ettd" type="date"></div>
-  <div><label for="inh">Inhalation injury</label><select id="inh"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select><div class="flag" id="inhF"></div></div>
-  <div><label for="burn">มีแผลไหม้ที่ใบหน้า ลำคอ หน้าอก ลำตัว</label><select id="burn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select><div class="flag" id="burnF"></div></div>
+  <div><label for="inh">Inhalation injury</label><select id="inh" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select><div class="flag" id="inhF"></div></div>
+  <div><label for="burn">มีแผลไหม้ที่ใบหน้า ลำคอ หน้าอก ลำตัว</label><select id="burn" class="yn"><option value="">–</option><option value="y">ใช่</option><option value="n">ไม่ใช่</option></select><div class="flag" id="burnF"></div></div>
   <div><label for="mode">Ventilator mode</label><select id="mode"><option value="">–</option><option>VC-AC (Volume control)</option><option>PC-AC (Pressure control)</option><option>PRVC</option><option>SIMV (VC) + PS</option><option>SIMV (PC) + PS</option><option>PSV (Pressure support)</option><option>CPAP</option><option>APRV</option><option value="o">อื่น ๆ</option></select></div>
   <div id="modeoW" hidden><label for="modeo">ระบุ mode</label><input id="modeo"></div>
   <div><label for="ps">PS / PC (cmH₂O)</label><input id="ps" type="number" step="any" inputmode="decimal"></div>
